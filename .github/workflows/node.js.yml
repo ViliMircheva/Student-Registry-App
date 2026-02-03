@@ -13,7 +13,8 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [20]
+        
 
     steps:
     - name: Checkout the code
@@ -21,7 +22,7 @@ jobs:
     - name: Use Node.js 20
       uses: actions/setup-node@v4
       with:
-        node-version: 20cls
+        node-version: ${{ matrix.node-version }} 
         cache: 'npm'
     - name: Install dependencies
       run: npm install
